@@ -16,7 +16,7 @@ const tags = [...new Set(posts.flatMap(p => p.tags))]
         <a class="round" :href="githubHref" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><GitHubIcon color="currentColor" :size="21"/></a>
         <a class="round" :href="emailHref" aria-label="发送邮件"><Mail :size="19"/></a>
       </div>
-      <RouterLink v-if="$route.meta.section !== '/contact/'" class="pill" to="/contact/">联系我 <ArrowUpRight :size="16"/></RouterLink>
+      <RouterLink class="pill" to="/contact/">联系我 <ArrowUpRight :size="16"/></RouterLink>
     </div>
     <section v-if="$route.path === '/'" class="panel tag-box">
       <h3><Tags :size="17"/>文章标签</h3>

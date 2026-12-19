@@ -9,12 +9,12 @@ import { email, emailHref, githubUser, githubHref } from '../data/contact.js'
     <article class="panel contact">
       <GitHubIcon color="currentColor" :size="54"/>
       <h2>GitHub</h2><p>@{{ githubUser }}</p>
-      <a class="pill" :href="githubHref" target="_blank" rel="noopener noreferrer" aria-label="通过 GitHub 联系我">联系我 <ArrowUpRight :size="16"/></a>
+      <a class="pill" :href="githubHref" target="_blank" rel="noopener noreferrer">访问 GitHub <ArrowUpRight :size="16"/></a>
     </article>
     <article class="panel contact">
       <Mail :size="54" :stroke-width="1.6"/>
       <h2>Email</h2><p>{{ email }}</p>
-      <a class="pill" :href="emailHref" aria-label="通过邮箱联系我">联系我 <ArrowUpRight :size="16"/></a>
+      <a class="pill" :href="emailHref">发送邮件 <ArrowUpRight :size="16"/></a>
     </article>
   </section>
 </template>

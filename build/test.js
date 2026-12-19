@@ -17,6 +17,18 @@ test('main static entries and aliases render content', () => {
   assert.equal(home.match(/class="entry"/g)?.length, posts.length)
 })
 
+test('navigation pages share a banner and contact shows just the two channels', () => {
+  for (const path of ['', 'project/', 'experience/', 'about/', 'contact/']) {
+    const html = read('dist/' + path + 'index.html')
+    assert.match(html, /class="landscape"/)
+    assert.equal(html.includes('class="profile"'), path !== 'contact/')
+  }
+  const contact = read('dist/contact/index.html')
+  assert.equal(contact.match(/class="panel contact"/g)?.length, 2)
+  assert.equal(contact.match(/href="mailto:/g)?.length, 1)
+  assert.equal(contact.match(/href="https:\/\/github\.com\//g)?.length, 1)
+})
+
 for (const post of posts) {
   test('static article ' + post.id, () => {
     const slug = post.contentUrl.match(/\d{4}-\d\d-\d\d-(.*)\.md$/)[1]

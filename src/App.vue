@@ -1,11 +1,12 @@
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Sun, Moon, Menu, X, ArrowUp } from 'lucide-vue-next'
 import { useTheme } from './utils/theme.js'
 import Profile from './components/Profile.vue'
 
 const route = useRoute()
+const showProfile = computed(() => route.meta.section !== '/contact/')
 const theme = useTheme()
 const menuOpen = ref(false)
 const scrolled = ref(false)
@@ -43,14 +44,14 @@ onUnmounted(() => window.removeEventListener('scroll', scroll))
   </header>
   <main @click="menuOpen = false">
     <template v-if="!route.meta.post">
-      <div class="landscape" :class="{ small: route.meta.section !== '/' }">
+      <div class="landscape">
         <div class="wrap">
           <div class="signature">AM <span></span> DEV JOURNAL</div>
           <h1>{{ route.path === '/' ? '开发手记' : route.meta.title.split(' · ')[0] }}</h1>
         </div>
       </div>
-      <div class="wrap layout">
-        <Profile/>
+      <div class="wrap layout" :class="{ 'layout-solo': !showProfile }">
+        <Profile v-if="showProfile"/>
         <RouterView/>
       </div>
     </template>
