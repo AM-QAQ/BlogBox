@@ -7,7 +7,8 @@
       "GSAP"
     ],
     "date": "2026-03-31",
-    "contentUrl": "/posts/2026-03-31-blog-custom-cursor-drift-bug.md"
+    "contentUrl": "/posts/2026-03-31-blog-custom-cursor-drift-bug.md",
+    "summary": "弹窗消失后，光标圆点和外框为什么会分离？从一次缺失的 mouseout 事件，追到组件卸载时没有清理的悬停状态。"
   },
   {
     "id": 4,
@@ -17,7 +18,8 @@
       "Lenis"
     ],
     "date": "2026-03-30",
-    "contentUrl": "/posts/2026-03-30-blog-modal-scroll-bug.md"
+    "contentUrl": "/posts/2026-03-30-blog-modal-scroll-bug.md",
+    "summary": "滚动弹窗里的长文，移动的却是背后的页面。沿着滚轮事件排查 Lenis 与原生滚动的冲突，比较两种处理方案。"
   },
   {
     "id": 2,
@@ -27,7 +29,8 @@
       "SSE"
     ],
     "date": "2026-03-26",
-    "contentUrl": "/posts/2026-03-26-sse-async-push-issue.md"
+    "contentUrl": "/posts/2026-03-26-sse-async-push-issue.md",
+    "summary": "连接成功、接口返回 200，订阅端却只收到第一条消息。对照两个请求线程的日志，排查 Spring 事件监听与 SSE 推送流程。"
   },
   {
     "id": 1,
@@ -37,6 +40,7 @@
       "CSS"
     ],
     "date": "2026-03-22",
-    "contentUrl": "/posts/2026-03-22-underline-hover-issue.md"
+    "contentUrl": "/posts/2026-03-22-underline-hover-issue.md",
+    "summary": "从第一张卡片独有的细线抖动说起，复现玻璃背景与子像素渲染造成的视觉偏差，再用渐变背景重做下划线。"
   }
 ]

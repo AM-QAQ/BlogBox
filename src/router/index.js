@@ -1,58 +1,43 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createMemoryHistory, createWebHistory } from 'vue-router'
+import posts from 'virtual:blogbox/index'
+import Home from '../views/Home.vue'
 
-const router = createRouter({
-    history: createWebHistory(import.meta.env.BASE_URL),
-    routes: [
-        {
-            path: '/',
-            name: 'home',
-            component: () => import('../views/Home.vue'),
-            meta: {
-                title: 'BlogBox'
-            }
-        },
-        {
-            path: '/project',
-            alias: ['/projects'],
-            name: 'project',
-            component: () => import('../views/Project.vue'),
-            meta: {
-                title: 'BlogBox - 项目'
-            }
-        },
-        {
-            path: '/experience',
-            name: 'experience',
-            component: () => import('../views/Experience.vue'),
-            meta: {
-                title: 'BlogBox - 经验'
-            }
-        },
-        {
-            path: '/blog',
-            name: 'blog',
-            component: () => import('../views/Blog.vue'),
-            meta: {
-                title: 'BlogBox - 博客'
-            }
-        },
-        {
-            path: '/contact',
-            name: 'contact',
-            component: () => import('../views/Contact.vue'),
-            meta: {
-                title: 'BlogBox - 联系'
-            }
-        },
-    ],
+const page = (path, title, component, section = path) => ({
+  path, component, meta: { section, title: title ? title + ' · BlogBox' : 'BlogBox',
+    description: 'AM 的技术博客，记录前端、后端与工程实践。' }
 })
+export const routes = [
+  page('/', '', Home),
+  { path: '/blog/', redirect: '/' },
+  { path: '/projects/', redirect: '/project/' },
+  page('/project/', '项目', () => import('../views/Project.vue')),
+  page('/experience/', '经验', () => import('../views/Experience.vue')),
+  page('/about/', '关于', () => import('../views/About.vue')),
+  page('/contact/', '联系', () => import('../views/Contact.vue')),
+  ...posts.map(post => ({
+    path: post.path, component: () => import('../views/Article.vue'),
+    meta: { section: '/', post, title: post.title + ' · BlogBox', description: post.summary }
+  })),
+  { path: '/:pathMatch(.*)*', redirect: '/' },
+]
 
-// 路由守卫
-router.beforeEach((to) => {
-    // 设置页面标题
-    if (to.meta.title) {
-        document.title = to.meta.title;
-    }
-});
-
-export default router
+export function createBlogRouter() {
+  const router = createRouter({
+    history: import.meta.env.SSR ? createMemoryHistory() : createWebHistory(),
+    routes,
+    scrollBehavior(to, from, saved) {
+      if (saved) return saved
+      if (/^#section-\d+$/.test(to.hash)) return { el: to.hash, top: 94 }
+      if (to.path === from.path) return false
+      return { top: 0 }
+    },
+  })
+  router.beforeResolve(async to => {
+    if (to.meta.post) to.meta.article = (await to.meta.post.load()).default
+  })
+  if (!import.meta.env.SSR) router.afterEach(to => {
+    document.title = to.meta.title
+    document.querySelector('meta[name=description]')?.setAttribute('content', to.meta.description)
+  })
+  return router
+}

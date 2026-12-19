@@ -1,10 +1,26 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8"/>
-    <link rel="icon" type="image/png" href="/favicon.png"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>BlogBox</title>
+    <script>
+      // Apply the saved appearance before the first paint.
+      (() => {
+        let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        try {
+          const key = 'blogbox-user-store'
+          const stored = JSON.parse(localStorage.getItem(key) || localStorage.getItem('chatbox-user-store'))
+          if (['light', 'dark'].includes(stored?.theme)) {
+            theme = stored.theme
+            localStorage.setItem(key, JSON.stringify({theme}))
+            localStorage.removeItem('chatbox-user-store')
+          }
+        } catch {}
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
 </head>
 <body>
 <div id="app"></div>

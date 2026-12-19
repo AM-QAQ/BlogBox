@@ -1,25 +1,29 @@
 # BlogBox
 
-AM 的个人网站，使用 Vue 3、Vite、Vue Router 和 Pinia。包含个人主页、项目、经验、博客和联系方式，支持深浅主题。
+AM 的[个人技术博客](https://blog.amt.loc.cc/)。Vue 3 + Vue Router + Pinia，Vite 构建时预渲染页面。网站由 HeyWeb 托管，Cloudflare 只负责 DNS。
 
 ## 本地开发
 
-使用 Node.js 22.12+ 和 npm。在项目目录执行以下命令。
+推荐 Node.js 22.12 及以上版本。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-文章正文放在 `public/posts`，标题、日期、标签及正文地址登记在 `src/data/posts.json`。联系方式集中在 `src/data/contact.js`。
+执行 `npm run build` 生成 `dist`，再用 `npm run preview` 检查静态站点。执行 `npm test` 检查已构建的文章、标题和静态入口。
 
-## 构建与发布
+## 发布文章
 
-```sh
-npm run build
-npm run preview
-```
+1. 在 `public/posts/` 新增 `YYYY-MM-DD-english-slug.md`。保留一级标题，二、三级标题会进入文章目录。发布后保留文件名中的英文部分，避免旧链接失效。
+2. 在 `src/data/posts.json` 登记唯一的 id、标题 title、摘要 summary、日期 date、相对站点根目录的 contentUrl 和 label 数组。第一个标签用作分类，其余用作技术标签。
+3. 构建时会生成 `/blog/english-slug/`，按日期排列首页并估算阅读时间。Markdown 禁用原始 HTML，语法高亮在构建时完成。
+4. 首页支持 `?q=Spring`、`?category=后端` 和 `?tag=SSE`。旧地址 `/blog/`、`/projects/` 分别跳到首页和项目页。
 
-构建结果位于 `dist`，适合部署在域名根路径。构建时会为各路由生成独立的 HTML 入口，新增路由时请同步更新 Vite 的静态入口列表。Poppins 字体按需从本站加载，许可证随字体一同发布。
+## 网站维护
 
-本地 HeyWeb 发布目录为 `.heyweb-publish`，与源码仓库分开管理。更新前先在发布目录执行 `heyweb pull` 并检查线上更改，在源码中合并需要保留的内容。重新构建后仅同步构建产物，清理已失效的资源，保留发布目录的 Git 和 HeyWeb 配置。检查 `heyweb status` 后执行 `heyweb push`。
+- 个人简介和技术栈在关于页，联系方式由 `src/data/contact.js` 统一管理。
+- GitHub 的 main 分支保存源码。推送源码不会自动更新 HeyWeb。
+- 修改前在独立发布目录 `.heyweb-publish` 执行 `heyweb pull`。检查差异并把需要保留的线上内容同步到源码，避免覆盖编辑。
+- 测试通过后用新构建的静态文件更新发布目录，移走失效的旧资源，保留该目录的 Git 元数据、HeyWeb 配置和代理说明。检查 `heyweb status` 后执行 `heyweb push`。不要把源码或发布目录的 Git 数据复制进构建产物。
+- 发布后检查域名、首页、文章直达和刷新。回滚可在 HeyWeb 恢复前一版本，或从上一个正常的源码提交重新构建发布。
