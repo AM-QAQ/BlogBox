@@ -1,0 +1,31 @@
+/* 全局滚动条样式 */
+::-webkit-scrollbar {
+    /* 滚动条宽度 */
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    /* 滚动条轨道背景色 */
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    /* 滚动条滑块背景色 */
+    background: var(--scrollbar-thumb);
+
+    /* 滑块圆角 */
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    /* 滚动条滑块悬停时的背景色 */
+    background: var(--scrollbar-thumb-hover);
+}
+
+/* Firefox 浏览器支持 */
+* {
+    /* 滚动条宽度设置为细 */
+    scrollbar-width: thin;
+    /* 滚动条颜色：滑块颜色和轨道颜色 */
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}

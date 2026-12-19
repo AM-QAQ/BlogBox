@@ -1,0 +1,121 @@
+@import url('./scrollbar.css');
+
+/* 玻璃拟态风格变量定义 */
+:root {
+    /* 通用主题切换过渡动画 */
+    --theme-page-transition: background-color 0.24s ease;
+    --theme-surface-transition: background-color 0.24s ease, border-color 0.24s ease;
+    --interaction-lift-transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    /* 全局背景渐变 (默认深色模式) */
+    --glass-bg-color: #000000;
+    --glass-bg-gradient: radial-gradient(circle at 50% 50%, #1c1c1e 0%, transparent 100%);
+    /* 字体颜色 */
+    --glass-text-color: #f2f2f7;
+
+    /* 背景装饰图形渐变 1 */
+    --glass-shape-bg-1: radial-gradient(circle, rgba(10, 132, 255, 0.5) 0%, rgba(0, 0, 0, 0) 70%);
+    /* 背景装饰图形渐变 2 */
+    --glass-shape-bg-2: radial-gradient(circle, rgba(255, 55, 95, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+
+    /* 组件通用背景 */
+    --glass-component-bg: rgba(30, 30, 30, 0.40);
+    /* 组件通用边框 */
+    --glass-component-border: 2px solid rgba(255, 255, 255, 0.15);
+    /* 组件通用阴影 */
+    --glass-component-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+
+    /* 卡片悬停背景 */
+    --glass-card-hover-bg: rgba(60, 60, 60, 0.60);
+    /* 卡片悬停边框颜色 */
+    --glass-card-hover-border-color: rgba(255, 255, 255, 0.3);
+    /* 卡片悬停阴影 */
+    --glass-card-hover-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.05);
+
+    /* 输入框占位符颜色 */
+    --glass-input-placeholder: rgba(235, 235, 245, 0.6);
+
+    --scrollbar-thumb: rgba(255, 255, 255, 0.28);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.42);
+    --scrollbar-track: transparent;
+
+    --glass-border-radius: 24px;
+    --glass-border-radius-sm: 12px;
+
+    --posts-window-mask-bg: rgba(0, 0, 0, 0.66);
+    --posts-window-panel-bg: rgba(24, 26, 31, 0.95);
+    --posts-window-link-color: #8ec5ff;
+    --posts-window-pre-bg: rgba(0, 0, 0, 0.4);
+    --posts-window-code-color: #f2f2f7;
+
+    /* 背景图变量 */
+}
+
+.light-theme {
+    /* 全局背景渐变 (浅色模式) */
+    --glass-bg-color: #eef2f3;
+    --glass-bg-gradient: radial-gradient(circle at 0% 0%, #ffffff 0%, #d9e7ff 50%, transparent 100%);
+    /* 字体颜色 */
+    --glass-text-color: #1c1c1e;
+
+    /* 背景装饰图形渐变 1 */
+    --glass-shape-bg-1: radial-gradient(circle, rgba(100, 200, 255, 0.6) 0%, rgba(255, 255, 255, 0) 70%);
+    /* 背景装饰图形渐变 2 */
+    --glass-shape-bg-2: radial-gradient(circle, rgba(255, 100, 150, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+
+    /* 组件通用背景 */
+    --glass-component-bg: rgba(255, 255, 255, 0.35);
+    /* 组件通用边框 */
+    --glass-component-border: 2px solid rgba(255, 255, 255, 0.5);
+    /* 组件通用阴影 */
+    --glass-component-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+
+    /* 卡片悬停背景 */
+    --glass-card-hover-bg: rgba(255, 255, 255, 0.55);
+    /* 卡片悬停边框颜色 */
+    --glass-card-hover-border-color: rgba(255, 255, 255, 0.8);
+    /* 卡片悬停阴影 */
+    --glass-card-hover-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 255, 255, 0.2);
+
+    /* 输入框占位符颜色 */
+    --glass-input-placeholder: rgba(60, 60, 67, 0.6);
+
+    --scrollbar-thumb: rgba(28, 28, 30, 0.24);
+    --scrollbar-thumb-hover: rgba(28, 28, 30, 0.36);
+    --scrollbar-track: transparent;
+
+    --posts-window-mask-bg: rgba(14, 20, 34, 0.38);
+    --posts-window-panel-bg: rgba(250, 252, 255, 0.95);
+    --posts-window-link-color: #2f6dd8;
+    --posts-window-pre-bg: rgba(13, 17, 23, 0.85); /* 深色背景以适应 github-dark 语法高亮 */
+    --posts-window-code-color: #c9d1d9; /* 亮色代码文字 */
+
+    /* 背景图变量 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    margin: 0;
+    padding: 0;
+    width: 100%; /* 修改为 100% 以避免滚动条导致的水平溢出 */
+    height: 100%;
+}
+
+html,
+body {
+    overflow: hidden; /* 根节点不再滚动，页面滚动交给 App 内部容器处理。 */
+    color: var(--glass-text-color);
+    /* 背景颜色和渐变，将radial-gradient渐变拆分开，支持动画过渡 */
+    background-color: var(--glass-bg-color);
+    background-image: var(--glass-bg-gradient);
+    transition: var(--theme-page-transition);
+    font-family: "Poppins", sans-serif;
+}
+
