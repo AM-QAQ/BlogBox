@@ -1,46 +1,54 @@
 [
   {
     "id": 5,
-    "title": "博客弹窗关闭后磁吸鼠标错位问题分析",
+    "title": "消失的 mouseout 事件 —— 一次磁吸光标错位排查",
     "label": [
       "前端",
-      "GSAP"
+      "GSAP",
+      "Vue"
     ],
     "date": "2026-03-31",
     "contentUrl": "/posts/2026-03-31-blog-custom-cursor-drift-bug.md",
-    "summary": "弹窗消失后，光标圆点和外框为什么会分离？从一次缺失的 mouseout 事件，追到组件卸载时没有清理的悬停状态。"
+    "summary": "旧版博客里，点一下弹窗的关闭按钮，光标中间的圆点还跟着鼠标走，外框却飘向了左上角。我顺着 GSAP 的动画循环往回查，发现关闭按钮早已从 DOM 中移除，光标却还在等它发出最后一次 mouseout 事件。",
+    "cover": "cursor"
   },
   {
     "id": 4,
-    "title": "博客弹窗滚动失效问题分析",
+    "title": "用 Lenis 处理弹窗里的滚动冲突",
     "label": [
       "前端",
-      "Lenis"
+      "Lenis",
+      "Vue"
     ],
     "date": "2026-03-30",
     "contentUrl": "/posts/2026-03-30-blog-modal-scroll-bug.md",
-    "summary": "滚动弹窗里的长文，移动的却是背后的页面。沿着滚轮事件排查 Lenis 与原生滚动的冲突，比较两种处理方案。"
+    "summary": "给正文加了 overflow: auto，又锁住了页面滚动。滚轮一动，背后的文章列表还是跟着跑。我试着让全局的 Lenis 跳过弹窗，正文终于可以滚动了，熟悉的阻尼感却也跟着消失了。",
+    "cover": "scroll"
   },
   {
     "id": 2,
-    "title": "Spring Boot SSE 并发推送导致消息丢失问题分析",
+    "title": "Spring Boot 的 SSE 推送为什么只收到了第一条？",
     "label": [
       "后端",
-      "SSE"
+      "SSE",
+      "Spring Boot",
+      "Java"
     ],
     "date": "2026-03-26",
     "contentUrl": "/posts/2026-03-26-sse-async-push-issue.md",
-    "summary": "连接成功、接口返回 200，订阅端却只收到第一条消息。对照两个请求线程的日志，排查 Spring 事件监听与 SSE 推送流程。"
+    "summary": "订阅刚建立时，客户端能收到 connected，后续的消息却没了。发送接口返回了 200，服务端也打印了成功日志。把两个请求线程的时间线放在一起看，才发现还得弄清楚 Spring 事件监听器在哪个线程里执行。",
+    "cover": "sse"
   },
   {
     "id": 1,
-    "title": "下划线 Hover 动画异常问题分析",
+    "title": "一条 CSS 下划线的抖动",
     "label": [
       "前端",
       "CSS"
     ],
     "date": "2026-03-22",
     "contentUrl": "/posts/2026-03-22-underline-hover-issue.md",
-    "summary": "从第一张卡片独有的细线抖动说起，复现玻璃背景与子像素渲染造成的视觉偏差，再用渐变背景重做下划线。"
+    "summary": "卡片的样式都一样，偏偏第一张卡片的下划线在动画结束时变粗了一点。把卡片向下挪，问题就缓解了。这点位移给了我一条线索，顺着它可以一路查到玻璃背景、合成层与子像素渲染。",
+    "cover": "hover"
   }
 ]

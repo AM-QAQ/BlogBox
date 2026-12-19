@@ -1,16 +1,17 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { Search, ArrowUpRight, Clock3, X } from 'lucide-vue-next'
+import { Search, X } from 'lucide-vue-next'
 import posts from 'virtual:blogbox/index'
+import { categories, tags, wordCount } from '../data/catalog.js'
+import PostCover from '../components/PostCover.vue'
 
 const route = useRoute()
 const router = useRouter()
-const categories = [...new Set(posts.map(p => p.category))]
-const tags = [...new Set(posts.flatMap(p => p.tags))]
+const field = ref(null)
 const query = computed(() => String(route.query.q || ''))
-const category = computed(() => categories.includes(route.query.category) ? route.query.category : '')
-const tag = computed(() => tags.includes(route.query.tag) ? route.query.tag : '')
+const category = computed(() => categories.has(route.query.category) ? route.query.category : '')
+const tag = computed(() => tags.has(route.query.tag) ? route.query.tag : '')
 const results = computed(() => {
   const search = query.value.toLowerCase().trim()
   return posts.filter(p => (!category.value || p.category === category.value)
@@ -18,38 +19,45 @@ const results = computed(() => {
     && [p.title, p.summary, p.category, ...p.tags].join(' ').toLowerCase().includes(search))
 })
 function filter(values) {
-  router.replace({ path: '/', query: { ...route.query, ...values } })
+  router.replace({ query: { ...route.query, ...values } })
 }
+
+onMounted(() => {
+  if (route.path === '/search/' && !query.value) field.value?.focus({ preventScroll: true })
+})
 </script>
 
 <template>
-  <section class="panel feed" aria-label="博客文章">
-    <div class="feed-top">
-      <h2>最新文章 <small aria-live="polite">{{ results.length }}</small></h2>
-      <label class="search">
-        <Search :size="17"/>
-        <input type="search" placeholder="搜索文章或标签" aria-label="搜索文章或标签" :value="query"
-          @input="filter({ q: $event.target.value || undefined })">
-      </label>
+  <section class="feed" aria-label="博客文章">
+    <label v-if="route.path === '/search/' || query || category || (tag && route.path !== '/tags/')" class="search">
+      <Search :size="18"/>
+      <input ref="field" type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索文章或标签" :value="query"
+        @input="filter({ q: $event.target.value || undefined })">
+    </label>
+    <div v-if="route.path === '/tags/'" class="tags">
+      <RouterLink v-for="[name, count] in tags" :key="name" :to="{query: {...route.query, tag: tag === name ? undefined : name}}"
+        :class="{chosen: tag === name}">{{ name }} <small>{{ count }}</small></RouterLink>
     </div>
-    <div class="filter">
-      <button v-for="item in ['', ...categories]" :key="item" :aria-pressed="item === category"
-        @click="filter({ category: item || undefined, tag: undefined })">{{ item || '全部' }}</button>
-      <button v-if="tag" class="current-tag" @click="filter({ tag: undefined })">{{ tag }} <X :size="14"/></button>
+    <div class="filter" v-if="query || category || tag || route.path !== '/'">
+      <button v-if="category" @click="filter({category: undefined})">{{ category }} <X :size="14"/></button>
+      <button v-if="tag && route.path !== '/tags/'" @click="filter({tag: undefined})">{{ tag }} <X :size="14"/></button>
+      <span aria-live="polite">{{ results.length }} 篇文章</span>
     </div>
-    <article v-for="post in results" :key="post.slug" class="entry">
-      <div class="meta"><span class="category">{{ post.category }}</span><time>{{ post.date }}</time>
-        <span><Clock3 :size="14"/> {{ post.minutes }} 分钟</span>
+    <article v-for="(post, i) in results" :key="post.slug" class="entry" :style="{ '--order': Math.min(i, 5) }">
+      <div class="meta">
+        <RouterLink :to="{ path: '/', query: { category: post.category } }">{{ post.category }}</RouterLink>
+        <time :datetime="post.date">{{ post.date }}</time>
+        <span>约 {{ wordCount(post.words).join(' ') }}</span>
       </div>
-      <h3><RouterLink :to="post.path"><span>{{ post.title }}</span><ArrowUpRight :size="21"/></RouterLink></h3>
+      <h2><RouterLink :to="post.path">{{ post.title }}</RouterLink></h2>
+      <RouterLink v-if="post.cover" class="cover" :to="post.path" :aria-label="post.title" tabindex="-1">
+        <PostCover :cover="post.cover"/>
+      </RouterLink>
       <p>{{ post.summary }}</p>
-      <div class="by-tags">
-        <button v-for="label in post.tags" :key="label" @click="filter({tag: label})"># {{ label }}</button>
-      </div>
     </article>
     <div v-if="!results.length" class="empty">
       <p>没有找到匹配的文章</p>
-      <button class="pill" @click="router.replace('/')">清除筛选</button>
+      <button class="pill" @click="router.replace({ query: {} })">清除筛选</button>
     </div>
   </section>
 </template>

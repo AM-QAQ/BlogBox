@@ -8,6 +8,9 @@ const page = (path, title, component, section = path) => ({
 })
 export const routes = [
   page('/', '', Home),
+  page('/archives/', '归档', () => import('../views/Archives.vue')),
+  page('/tags/', '标签', Home),
+  page('/search/', '搜索', Home),
   { path: '/blog/', redirect: '/' },
   { path: '/projects/', redirect: '/project/' },
   page('/project/', '项目', () => import('../views/Project.vue')),
@@ -27,8 +30,9 @@ export function createBlogRouter() {
     routes,
     scrollBehavior(to, from, saved) {
       if (saved) return saved
+      if (to.hash === '#categories' && to.path === '/archives/') return { el: to.hash, top: 88 }
       if (/^#section-\d+$/.test(to.hash)) return { el: to.hash, top: 94 }
-      if (to.path === from.path) return false
+      if (to.path === from.path && to.query.category === from.query.category && to.query.tag === from.query.tag) return false
       return { top: 0 }
     },
   })

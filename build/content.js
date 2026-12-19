@@ -55,7 +55,7 @@ export function contentPlugin() {
         articles.set(slug, renderPost(source))
         const units = source.match(/[\p{Script=Han}]|[\w]+/gu)?.length || 0
         const meta = { ...post, slug, category: label[0], tags: label.slice(1),
-          minutes: Math.max(1, Math.ceil(units / 320)), path: '/blog/' + slug + '/' }
+          words: units, minutes: Math.max(1, Math.ceil(units / 320)), path: '/blog/' + slug + '/' }
         return '{...' + JSON.stringify(meta) + ', load: () => import("' + prefix + slug + '")}'
       })
       return 'export default [' + entries.join(',') + ']'

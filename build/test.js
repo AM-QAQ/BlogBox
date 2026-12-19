@@ -7,9 +7,9 @@ const posts = JSON.parse(read('src/data/posts.json'))
 const home = read('dist/index.html')
 
 test('main static entries and aliases render content', () => {
-  for (const path of ['', 'about/', 'blog/', 'contact/', 'project/', 'projects/', 'experience/']) {
+  for (const path of ['', 'about/', 'search/', 'archives/', 'tags/', 'blog/', 'contact/', 'project/', 'projects/', 'experience/']) {
     const html = read('dist/' + path + 'index.html')
-    assert.match(html, /<h1>/)
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1)
     assert.match(html, /<title>.*BlogBox<\/title>/)
     assert.doesNotMatch(html, /empty-slot|data-cursor-ignore/)
   }
@@ -17,16 +17,35 @@ test('main static entries and aliases render content', () => {
   assert.equal(home.match(/class="entry"/g)?.length, posts.length)
 })
 
-test('navigation pages share a banner and contact shows just the two channels', () => {
+test('navigation stays compact and contact shows just the two channels', () => {
   for (const path of ['', 'project/', 'experience/', 'about/', 'contact/']) {
     const html = read('dist/' + path + 'index.html')
-    assert.match(html, /class="landscape"/)
-    assert.equal(html.includes('class="profile"'), path !== 'contact/')
+    assert.doesNotMatch(html, /class="landscape"/)
+    assert.match(html, /aria-label="主导航"/)
+    assert.equal(html.includes('class="profile"'), !['contact/', 'about/'].includes(path))
   }
   const contact = read('dist/contact/index.html')
   assert.equal(contact.match(/class="panel contact"/g)?.length, 2)
   assert.equal(contact.match(/href="mailto:/g)?.length, 1)
   assert.equal(contact.match(/href="https:\/\/github\.com\//g)?.length, 1)
+})
+
+test('articles are discoverable by date, tag, cover and feed', () => {
+  const archives = read('dist/archives/index.html')
+  const tagPage = read('dist/tags/index.html')
+  const feed = read('dist/atom.xml')
+  assert.match(home, /rel="alternate" type="application\/atom\+xml"/)
+  assert.equal(home.match(/class="cover"/g)?.length ?? 0, posts.filter(p => p.cover).length)
+  assert.equal(feed.match(/<entry>/g)?.length, posts.length)
+  assert.match(read('dist/search/index.html'), /type="search"/)
+  for (const post of posts) {
+    const slug = post.contentUrl.match(/\d{4}-\d\d-\d\d-(.*)\.md$/)[1]
+    assert.ok(archives.includes('href="/blog/' + slug + '/"'))
+    assert.ok(feed.includes('<id>https://blog.amt.loc.cc/blog/' + slug + '/</id>'))
+    for (const tag of post.label.slice(1)) {
+      assert.ok(tagPage.includes('?tag=' + encodeURIComponent(tag).replaceAll('%20', '+')))
+    }
+  }
 })
 
 for (const post of posts) {

@@ -1,4 +1,4 @@
-# Spring Boot SSE 并发推送导致消息丢失问题分析与解决
+# Spring Boot 的 SSE 推送为什么只收到了第一条？
 
 ## 问题背景
 

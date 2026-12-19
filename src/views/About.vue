@@ -10,7 +10,7 @@ const skills = [
 
 <template>
   <section class="panel sheet">
-    <div class="intro"><img src="/images/avatar.png" class="avatar" width="72" height="72" alt=""><h2>Hello, I'm AM.</h2></div>
+    <div class="intro"><img src="/images/avatar.png" class="avatar" width="72" height="72" alt=""><h2>你好，我是 AM。</h2></div>
     <p>我是一名全栈开发者，平时用 Vue 做前端，用 Spring Boot 和 FastAPI 写后端，也在探索 AI Agent 和大语言模型的应用。</p>
     <p>BlogBox 记录我在项目里遇到的问题、排查过程和解决方法。</p>
     <h2>技术栈</h2>

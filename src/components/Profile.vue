@@ -1,29 +1,38 @@
 <script setup>
-import { Mail, ArrowUpRight, Tags } from 'lucide-vue-next'
-import GitHubIcon from './icons/contact/GitHubIcon.vue'
-import { emailHref, githubHref } from '../data/contact.js'
+import { ArrowUpRight, Rss } from 'lucide-vue-next'
+import { githubHref } from '../data/contact.js'
+import { categories, tags, words, wordCount } from '../data/catalog.js'
 import posts from 'virtual:blogbox/index'
-const tags = [...new Set(posts.flatMap(p => p.tags))]
+
+const [total, unit] = wordCount(words)
 </script>
 
 <template>
-  <aside class="profile">
+  <aside class="profile" aria-label="博客信息">
     <div class="panel person">
-      <RouterLink to="/about/" aria-label="关于 AM"><img class="avatar" src="/images/avatar.png" width="88" height="88" alt="AM"></RouterLink>
-      <h2>AM</h2>
-      <p>全栈开发者</p>
-      <div class="social">
-        <a class="round" :href="githubHref" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><GitHubIcon color="currentColor" :size="21"/></a>
-        <a class="round" :href="emailHref" aria-label="发送邮件"><Mail :size="19"/></a>
+      <RouterLink to="/about/" class="author" aria-label="关于 AM">
+        <img class="avatar" src="/images/avatar.png" width="50" height="50" alt="">
+        <div><strong>AM</strong><p>写代码，也记录踩过的坑。</p></div>
+      </RouterLink>
+      <div class="stats">
+        <RouterLink to="/archives/"><strong>{{ posts.length }}</strong>文章</RouterLink>
+        <RouterLink to="/archives/#categories"><strong>{{ categories.size }}</strong>分类</RouterLink>
+        <RouterLink to="/tags/"><strong>{{ tags.size }}</strong>标签</RouterLink>
+        <span><strong>{{ total }}</strong>{{ unit }}</span>
       </div>
-      <RouterLink class="pill" to="/contact/">联系我 <ArrowUpRight :size="16"/></RouterLink>
+      <a class="pill" href="/atom.xml" title="订阅 Atom 源">订阅 RSS <Rss :size="15"/></a>
+      <a class="pill secondary" :href="githubHref" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight :size="15"/></a>
     </div>
-    <section v-if="$route.path === '/'" class="panel tag-box">
-      <h3><Tags :size="17"/>文章标签</h3>
-      <div class="tags">
-        <RouterLink v-for="tag in tags" :key="tag" :to="{ path: '/', query: $route.query.tag === tag ? {} : { tag } }"
-          :class="{ chosen: $route.query.tag === tag }">{{ tag }}</RouterLink>
-      </div>
+    <section class="recent">
+      <h2>最近文章</h2>
+      <RouterLink v-for="post in posts.slice(0, 4)" :key="post.slug" :to="post.path">
+        {{ post.title }}<time :datetime="post.date">{{ post.date }}</time>
+      </RouterLink>
+    </section>
+    <section class="categories">
+      <h2>分类</h2>
+      <RouterLink v-for="[name, count] in categories" :key="name" :to="{ path: '/', query: {category: name} }"
+        :class="{ chosen: name === $route.query.category }">{{ name }}<span>{{ count }}</span></RouterLink>
     </section>
   </aside>
 </template>

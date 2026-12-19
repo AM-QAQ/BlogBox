@@ -17,8 +17,11 @@ npm run dev
 
 1. 在 `public/posts/` 新增 `YYYY-MM-DD-english-slug.md`。保留一级标题，二、三级标题会进入文章目录。发布后保留文件名中的英文部分，避免旧链接失效。
 2. 在 `src/data/posts.json` 登记唯一的 id、标题 title、摘要 summary、日期 date、相对站点根目录的 contentUrl 和 label 数组。第一个标签用作分类，其余用作技术标签。
-3. 构建时会生成 `/blog/english-slug/`，按日期排列首页并估算阅读时间。Markdown 禁用原始 HTML，语法高亮在构建时完成。
-4. 首页支持 `?q=Spring`、`?category=后端` 和 `?tag=SSE`。旧地址 `/blog/`、`/projects/` 分别跳到首页和项目页。
+3. 可选字段 `cover` 支持站内图片路径（例如 `/images/demo.webp`，推荐 16∶9），也可以使用 `cursor`、`scroll`、`sse`、`hover` 四种交互插图。省略时使用纯文字排版。
+4. 构建时会生成 `/blog/english-slug/`，按日期排列首页并估算阅读时间。Markdown 禁用原始 HTML，语法高亮在构建时完成。
+5. 首页支持 `?q=Spring`、`?category=后端` 和 `?tag=SSE`。旧地址 `/blog/`、`/projects/` 分别跳到首页和项目页。
+
+归档、标签和搜索分别位于 `/archives/`、`/tags/`、`/search/`。文章数、分类、标签、字数和 [Atom 订阅源](https://blog.amt.loc.cc/atom.xml) 随构建更新。更换域名时请同步更新 `build/static.js` 中的订阅源地址。
 
 ## 网站维护
 

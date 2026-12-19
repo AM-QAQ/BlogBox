@@ -21,7 +21,7 @@ function update() {
   active.value = (progress.value === 1 ? headings.at(-1) : heading ?? headings[0])?.id
 }
 function goBack() {
-  if (/^\/(\?|$)/.test(history.state?.back || '')) router.back()
+  if (/^\/(?:(archives|tags|search)\/)?([?#]|$)/.test(history.state?.back || '')) router.back()
   else router.push('/')
 }
 async function copy(event) {
@@ -59,9 +59,9 @@ onUnmounted(() => {
       <button class="back" @click="goBack"><ArrowLeft :size="16"/> 返回文章列表</button>
       <h1>{{ post.title }}</h1>
       <div class="meta">
-        <time>{{ post.date }}</time><span class="category">{{ post.category }}</span>
-        <span v-for="tag in post.tags" :key="tag">{{ tag }}</span>
-        <span><Clock3 :size="14"/> {{ post.minutes }} 分钟</span>
+        <RouterLink :to="{path: '/', query: {category: post.category}}">{{ post.category }}</RouterLink>
+        <time :datetime="post.date">{{ post.date }}</time>
+        <span><Clock3 :size="14"/>&nbsp; {{ post.minutes }} 分钟</span>
       </div>
     </div>
     <aside v-if="article.toc.length" class="toc">
@@ -74,6 +74,9 @@ onUnmounted(() => {
     </aside>
     <div class="body-column">
       <article ref="prose" class="prose" @click="copy" v-html="article.html"></article>
+      <div class="tags">
+        <RouterLink v-for="tag in post.tags" :key="tag" :to="{path: '/tags/', query: {tag}}"># {{ tag }}</RouterLink>
+      </div>
       <nav class="adjacent" aria-label="相邻文章">
         <RouterLink v-if="posts[index - 1]" :to="posts[index - 1].path"><small>← 上一篇</small>{{ posts[index - 1].title }}</RouterLink>
         <RouterLink v-if="posts[index + 1]" class="next" :to="posts[index + 1].path"><small>下一篇 →</small>{{ posts[index + 1].title }}</RouterLink>
