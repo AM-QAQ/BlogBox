@@ -7,6 +7,21 @@ const read = path => readFileSync(path, 'utf8')
 const posts = JSON.parse(read('src/data/posts.json'))
 const home = read('dist/index.html')
 
+test('both blog domains use the same site, independent TLS keys and shared article discussions', () => {
+  const hosts = ['blog.amt.loc.cc', 'kali.hidns.cc']
+  const tls = read('deploy/https.conf')
+  const http = read('deploy/nginx.conf')
+  const giscus = JSON.parse(read('giscus.json'))
+  assert.deepEqual(giscus.origins, hosts.map(host => 'https://' + host))
+  for (const host of hosts) {
+    assert.ok(http.includes(host))
+    const server = tls.split('server {').find(block => block.includes('server_name ' + host + ';'))
+    assert.ok(server?.includes('/live/' + host + '/fullchain.pem;'))
+    assert.ok(server?.includes('/live/' + host + '/privkey.pem;'))
+    assert.ok(server?.includes('/snippets/blogbox-static.conf;'))
+  }
+})
+
 test('main static entries and aliases render content', () => {
   for (const path of ['', 'about/', 'search/', 'archives/', 'tags/', 'blog/', 'contact/', 'project/', 'projects/', 'experience/']) {
     const html = read('dist/' + path + 'index.html')

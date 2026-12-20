@@ -26,3 +26,10 @@ dist-ssr
 .netlify/
 .heyweb/
 .heyweb-publish/
+
+# TLS credentials belong on the host, outside the blog and its static bundle.
+*.key
+*.pem
+*.pfx
+*.p12
+*.csr
