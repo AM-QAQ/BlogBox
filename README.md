@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)
 
-BlogBox 是 AM 的[个人技术博客](https://blog.amt.loc.cc/)。每篇文章从一个开发问题写起，记录从复现到修复的过程。比如，[在弹窗里滚动鼠标滚轮，为什么动的却是背景页面？](https://blog.amt.loc.cc/blog/blog-modal-scroll-bug/) [为什么 SSE 客户端只收到了第一条消息？](https://blog.amt.loc.cc/blog/sse-async-push-issue/)
+BlogBox 是 AM 的[个人技术博客](https://blog.amt.loc.cc/)，分享前后端开发经验，记录项目中的技术取舍与问题排查过程。
 
 [![BlogBox 首页，左侧是带插图的文章列表，右侧是作者简介和最近文章](docs/images/blogbox-home.png)](https://blog.amt.loc.cc/)
 

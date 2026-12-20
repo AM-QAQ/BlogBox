@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-BlogBox is [AM’s technical blog](https://blog.amt.loc.cc/), written in Chinese. Each post traces a bug from the first symptom to a working fix. Two examples explore [why scrolling inside a modal moved the page behind it](https://blog.amt.loc.cc/blog/blog-modal-scroll-bug/) and [why an SSE client received only the first message](https://blog.amt.loc.cc/blog/sse-async-push-issue/).
+[BlogBox](https://blog.amt.loc.cc/) is AM’s Chinese-language blog about frontend and backend development, with a focus on design trade-offs and debugging.
 
 [![BlogBox homepage with illustrated posts on the left and an author profile and recent posts on the right](docs/images/blogbox-home.png)](https://blog.amt.loc.cc/)
 
