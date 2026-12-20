@@ -16,7 +16,7 @@ export const routes = [
   page('/project/', '项目', () => import('../views/Project.vue')),
   page('/experience/', '经验', () => import('../views/Experience.vue')),
   page('/about/', '关于', () => import('../views/About.vue')),
-  page('/contact/', '联系', () => import('../views/Contact.vue')),
+  { path: '/contact/', redirect: { path: '/about/', hash: '#contact' } },
   ...posts.map(post => ({
     path: post.path, component: () => import('../views/Article.vue'),
     meta: { section: '/', post, title: post.title + ' · BlogBox', description: post.summary }
@@ -30,8 +30,10 @@ export function createBlogRouter() {
     routes,
     scrollBehavior(to, from, saved) {
       if (saved) return saved
+      if (to.hash === '#contact' && to.path === '/about/') return { el: to.hash, top: 88 }
       if (to.hash === '#categories' && to.path === '/archives/') return { el: to.hash, top: 88 }
       if (/^#section-\d+$/.test(to.hash)) return { el: to.hash, top: 94 }
+      if (!to.hash && from.hash === '#contact' && to.path === '/about/') return { top: 0 }
       if (to.path === from.path && to.query.category === from.query.category && to.query.tag === from.query.tag) return false
       return { top: 0 }
     },

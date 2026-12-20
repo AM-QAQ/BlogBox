@@ -2,7 +2,7 @@
 import { MessagesSquare } from 'lucide-vue-next'
 </script>
 <template>
-  <section class="contact-grid projects" aria-label="项目展示">
+  <section class="projects" aria-label="项目展示">
     <article class="panel">
       <img src="/images/echochain.webp" alt="声链官网首页">
       <h2>声链智能科技官网</h2><p>Vue 3</p>

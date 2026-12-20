@@ -25,7 +25,7 @@ npm run dev
 
 ## 网站维护
 
-- 个人简介和技术栈在关于页，联系方式由 `src/data/contact.js` 统一管理。
+- 关于页包含个人简介、联系方式和技术栈。旧地址 `/contact/` 跳转到 `/about/#contact`，GitHub 和邮箱由 `src/data/contact.js` 统一管理。
 - GitHub 的 main 分支保存源码。推送源码不会自动更新 HeyWeb。
 - 修改前在独立发布目录 `.heyweb-publish` 执行 `heyweb pull`。检查差异并把需要保留的线上内容同步到源码，避免覆盖编辑。
 - 测试通过后用新构建的静态文件更新发布目录，移走失效的旧资源，保留该目录的 Git 元数据、HeyWeb 配置和代理说明。检查 `heyweb status` 后执行 `heyweb push`。不要把源码或发布目录的 Git 数据复制进构建产物。

@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { emailHref, githubHref } from '../src/data/contact.js'
 
 const read = path => readFileSync(path, 'utf8')
 const posts = JSON.parse(read('src/data/posts.json'))
@@ -17,14 +18,15 @@ test('main static entries and aliases render content', () => {
   assert.equal(home.match(/class="entry"/g)?.length, posts.length)
 })
 
-test('primary navigation lists five pages and separates search from article navigation', () => {
-  const links = [['/', '首页'], ['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于'], ['/contact/', '联系']]
+test('primary navigation lists four pages and separates search from article navigation', () => {
+  const links = [['/', '首页'], ['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于']]
   for (const path of [...links.map(([url]) => url), '/tags/', '/archives/', '/search/']) {
     const html = read('dist' + path + 'index.html')
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)[1]
     const nav = header.match(/<nav aria-label="主导航">([\s\S]*?)<\/nav>/)[1]
     const anchors = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
     assert.deepEqual(anchors.map(([, url, title]) => [url, title]), links)
+    assert.doesNotMatch(html, /href="\/contact\/"/)
     assert.doesNotMatch(nav, /更多|归档|标签|搜索/)
     assert.match(header, /<\/nav>.*href="\/search\/".*aria-label="搜索文章".*aria-label="切换主题"/)
     const active = anchors.filter(([link]) => link.match(/class="([^"]*)"/)[1].split(' ').includes('active'))
@@ -33,16 +35,17 @@ test('primary navigation lists five pages and separates search from article navi
   }
 })
 
-test('profile stays separate and contact shows just the two channels', () => {
+test('About includes the two contact links and replaces the legacy contact page', () => {
   for (const path of ['', 'project/', 'experience/', 'about/', 'contact/']) {
     const html = read('dist/' + path + 'index.html')
     assert.doesNotMatch(html, /class="landscape"/)
     assert.equal(html.includes('class="profile"'), !['contact/', 'about/'].includes(path))
   }
-  const contact = read('dist/contact/index.html')
-  assert.equal(contact.match(/class="panel contact"/g)?.length, 2)
-  assert.equal(contact.match(/href="mailto:/g)?.length, 1)
-  assert.equal(contact.match(/href="https:\/\/github\.com\//g)?.length, 1)
+  const about = read('dist/about/index.html')
+  assert.equal(read('dist/contact/index.html'), about)
+  assert.match(about, /你好，我是 AM。.*<address id="contact".*技术栈/s)
+  const contact = about.match(/<address id="contact".*?<\/address>/s)[0]
+  assert.deepEqual([...contact.matchAll(/href="([^"]+)"/g)].map(([, url]) => url), [githubHref, emailHref])
 })
 
 test('articles are discoverable by date, tag, cover and feed', () => {

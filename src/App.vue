@@ -10,9 +10,9 @@ const theme = useTheme()
 const menuOpen = ref(false)
 const menuButton = ref(null)
 const scrolled = ref(false)
-const pages = [['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于'], ['/contact/', '联系']]
+const pages = [['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于']]
 const links = [['/', '首页'], ...pages]
-const showProfile = computed(() => !['/contact/', '/about/'].includes(route.meta.section))
+const showProfile = computed(() => route.meta.section !== '/about/')
 
 watch(() => route.fullPath, () => { menuOpen.value = false })
 function closeMenu() {
