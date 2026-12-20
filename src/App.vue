@@ -10,6 +10,7 @@ import Profile from './components/Profile.vue'
 const route = useRoute()
 const router = useRouter()
 const theme = useTheme()
+const simafri = import.meta.env.MODE === 'simafri'
 const menuOpen = ref(false)
 const menuButton = ref(null)
 const scrolled = ref(false)
@@ -74,7 +75,11 @@ onUnmounted(() => window.removeEventListener('scroll', scroll))
     <button v-if="scrolled" class="to-top panel" aria-label="返回顶部" @click="backToTop"><ArrowUp :size="18"/></button>
   </main>
   <footer class="wrap">
-    <span>© 2026 AM · <RouterLink to="/">BlogBox</RouterLink></span>
+    <span>© 2026 AM · <RouterLink to="/">BlogBox</RouterLink>
+      <template v-if="simafri && route.path === '/'">
+        · <a href="https://www.simafri.com/en/vps/" rel="sponsored">Powered by Simafri VPS</a>
+      </template>
+    </span>
     <nav aria-label="站点链接">
       <RouterLink to="/archives/"><Archive :size="15"/>文章归档</RouterLink>
       <a :href="githubHref + '/BlogBox'" target="_blank" rel="noopener noreferrer">

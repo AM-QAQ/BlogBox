@@ -4,7 +4,9 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const temp = 'node_modules/.cache/blogbox-ssr'
-await build({ build: { ssr: 'src/render.js', outDir: temp, emptyOutDir: true,
+const mode = process.argv.includes('--simafri') ? 'simafri' : 'production'
+await build({ mode })
+await build({ mode, build: { ssr: 'src/render.js', outDir: temp, emptyOutDir: true,
   copyPublicDir: false, rollupOptions: { output: { entryFileNames: 'render.mjs', chunkFileNames: '[name]-[hash].mjs' } } } })
 const { pages, render, posts } = await import(pathToFileURL(resolve(temp, 'render.mjs')))
 // Include the small shared stylesheet in the initial HTML to avoid a render-blocking round trip.
@@ -16,6 +18,9 @@ const template = shell.replace(stylesheet[0], () => '<style>' + css + '</style>'
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 for (const url of pages) {
   const { body, title, description } = await render(url)
+  if (url === '/' && mode === 'simafri' && !body.includes('rel="sponsored">Powered by Simafri VPS</a>')) {
+    throw new Error('Missing Simafri credit on the prerendered homepage')
+  }
   const dir = 'dist' + url
   await mkdir(dir, { recursive: true })
   const page = template

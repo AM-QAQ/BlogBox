@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node build/static.js",
+    "build": "node build/static.js",
+    "build:simafri": "node build/static.js --simafri",
     "preview": "vite preview",
     "test": "node --test build/test.js"
   },
