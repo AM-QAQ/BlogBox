@@ -2,6 +2,8 @@
 
 AM 的[个人技术博客](https://blog.amt.loc.cc/)。Vue 3 + Vue Router + Pinia，Vite 构建时预渲染页面。网站由 HeyWeb 托管，Cloudflare 只负责 DNS。
 
+[![BlogBox 首页预览，展示文章列表、插图和作者侧栏](docs/images/blogbox-home.png)](https://blog.amt.loc.cc/)
+
 ## 本地开发
 
 推荐 Node.js 22.12 及以上版本。
