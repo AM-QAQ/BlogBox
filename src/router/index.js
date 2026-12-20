@@ -8,8 +8,8 @@ const page = (path, title, component, section = path) => ({
 })
 export const routes = [
   page('/', '', Home),
-  page('/archives/', '归档', () => import('../views/Archives.vue')),
-  page('/tags/', '标签', Home),
+  page('/archives/', '归档', () => import('../views/Archives.vue'), '/'),
+  page('/tags/', '标签', Home, '/'),
   page('/search/', '搜索', Home),
   { path: '/blog/', redirect: '/' },
   { path: '/projects/', redirect: '/project/' },

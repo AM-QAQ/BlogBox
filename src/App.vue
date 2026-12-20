@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { Sun, Moon, ChevronDown, Ellipsis, ArrowUp } from 'lucide-vue-next'
+import { Sun, Moon, Search, Menu, X, ArrowUp } from 'lucide-vue-next'
 import { useTheme } from './utils/theme.js'
 import Profile from './components/Profile.vue'
 
@@ -10,9 +10,8 @@ const theme = useTheme()
 const menuOpen = ref(false)
 const menuButton = ref(null)
 const scrolled = ref(false)
-const links = [['/', '首页'], ['/archives/', '归档'], ['/tags/', '标签'], ['/search/', '搜索']]
-const more = [['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于'], ['/contact/', '联系']]
-const section = computed(() => more.find(([path]) => route.meta.section === path))
+const pages = [['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于'], ['/contact/', '联系']]
+const links = [['/', '首页'], ...pages]
 const showProfile = computed(() => !['/contact/', '/about/'].includes(route.meta.section))
 
 watch(() => route.fullPath, () => { menuOpen.value = false })
@@ -33,24 +32,25 @@ onUnmounted(() => window.removeEventListener('scroll', scroll))
   <header class="mast">
     <div class="wrap bar">
       <RouterLink class="brand" to="/">BlogBox</RouterLink>
-      <nav aria-label="主导航">
-        <RouterLink v-for="[path, label] in links" :key="path" :to="path"
-          :class="{ active: route.meta.section === path }">{{ label }}</RouterLink>
-        <div class="more" @keydown.esc="closeMenu"
-          @focusout="!$event.currentTarget.contains($event.relatedTarget) && (menuOpen = false)">
-          <button ref="menuButton" :class="{ active: section || menuOpen }" aria-label="更多页面"
-            :aria-expanded="menuOpen" aria-controls="more-links" @click="menuOpen = !menuOpen">
-            <span>{{ section?.[1] || '更多' }}</span><ChevronDown :size="14"/><Ellipsis :size="18"/>
-          </button>
-          <div id="more-links" v-show="menuOpen" class="panel">
-            <RouterLink v-for="[path, label] in more" :key="path" :to="path"
-              :class="{ active: route.meta.section === path }" @click="menuOpen = false">{{ label }}</RouterLink>
-          </div>
+      <nav aria-label="主导航" @keydown.esc="menuOpen && closeMenu()"
+        @focusout="!$event.currentTarget.contains($event.relatedTarget) && (menuOpen = false)">
+        <button ref="menuButton" class="tool menu-toggle" aria-label="导航菜单"
+          :aria-expanded="menuOpen" aria-controls="nav-links" @click="menuOpen = !menuOpen">
+          <X v-if="menuOpen" :size="20"/><Menu v-else :size="20"/>
+        </button>
+        <div id="nav-links" :class="{ open: menuOpen }">
+          <RouterLink v-for="[path, label] in links" :key="path" :to="path"
+            :class="{ active: route.meta.section === path }" @click="menuOpen = false">{{ label }}</RouterLink>
         </div>
       </nav>
-      <button class="theme" aria-label="切换主题" title="切换主题" @click="theme.toggle($event)">
-        <Sun class="sun" :size="19"/><Moon class="moon" :size="18"/>
-      </button>
+      <div class="tools" @click="menuOpen = false">
+        <RouterLink class="tool" to="/search/" exact-active-class="active" aria-label="搜索文章" title="搜索文章">
+          <Search :size="18"/>
+        </RouterLink>
+        <button class="tool theme" aria-label="切换主题" title="切换主题" @click="theme.toggle($event)">
+          <Sun class="sun" :size="19"/><Moon class="moon" :size="18"/>
+        </button>
+      </div>
     </div>
   </header>
   <main @click="menuOpen = false">
@@ -66,7 +66,7 @@ onUnmounted(() => window.removeEventListener('scroll', scroll))
   <footer class="wrap">
     <span>© 2026 AM · <RouterLink to="/">BlogBox</RouterLink></span>
     <nav aria-label="站点链接">
-      <RouterLink v-for="[path, label] in more" :key="path" :to="path">{{ label }}</RouterLink>
+      <RouterLink v-for="[path, label] in pages" :key="path" :to="path">{{ label }}</RouterLink>
       <a href="/atom.xml">Atom</a>
     </nav>
   </footer>

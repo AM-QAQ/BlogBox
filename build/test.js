@@ -17,11 +17,26 @@ test('main static entries and aliases render content', () => {
   assert.equal(home.match(/class="entry"/g)?.length, posts.length)
 })
 
-test('navigation stays compact and contact shows just the two channels', () => {
+test('primary navigation lists five pages and separates search from article navigation', () => {
+  const links = [['/', '首页'], ['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于'], ['/contact/', '联系']]
+  for (const path of [...links.map(([url]) => url), '/tags/', '/archives/', '/search/']) {
+    const html = read('dist' + path + 'index.html')
+    const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)[1]
+    const nav = header.match(/<nav aria-label="主导航">([\s\S]*?)<\/nav>/)[1]
+    const anchors = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+    assert.deepEqual(anchors.map(([, url, title]) => [url, title]), links)
+    assert.doesNotMatch(nav, /更多|归档|标签|搜索/)
+    assert.match(header, /<\/nav>.*href="\/search\/".*aria-label="搜索文章".*aria-label="切换主题"/)
+    const active = anchors.filter(([link]) => link.match(/class="([^"]*)"/)[1].split(' ').includes('active'))
+    const section = ['/archives/', '/tags/'].includes(path) ? '/' : path
+    assert.deepEqual(active.map(([, url]) => url), path === '/search/' ? [] : [section])
+  }
+})
+
+test('profile stays separate and contact shows just the two channels', () => {
   for (const path of ['', 'project/', 'experience/', 'about/', 'contact/']) {
     const html = read('dist/' + path + 'index.html')
     assert.doesNotMatch(html, /class="landscape"/)
-    assert.match(html, /aria-label="主导航"/)
     assert.equal(html.includes('class="profile"'), !['contact/', 'about/'].includes(path))
   }
   const contact = read('dist/contact/index.html')

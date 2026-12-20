@@ -52,27 +52,24 @@ main { flex: 1; }
 .wrap { width: min(1180px, 92%); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .panel { border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
-.bar, .bar nav, .bar button, .author, .pill, .meta, .meta span, .tags, .search, .filter, .filter button, .skill, footer, footer nav {
+.bar, #nav-links, .tools, .author, .pill, .meta, .meta span, .tags, .search, .filter, .filter button, .skill, footer, footer nav {
   display: flex;
   align-items: center;
 }
 .mast { position: sticky; top: 0; z-index: 30; background: var(--glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
 .bar { height: 62px; gap: 24px; }
 .brand { font: 600 19px Poppins, system-ui, sans-serif; letter-spacing: -.65px; }
-.bar nav { gap: 2px; font-size: 15px; color: var(--body); }
-.bar nav a, .bar button { padding: 5px 11px; border-radius: 6px; }
-.bar nav a:hover, .bar button:hover, .bar .active { background: var(--soft); color: var(--ink); }
+.bar nav { position: relative; font-size: 15px; color: var(--body); }
+#nav-links { gap: 2px; }
+.bar nav a { padding: 5px 11px; border-radius: 6px; white-space: nowrap; }
+.tools { margin-left: auto; gap: 4px; }
+.tool { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 7px; color: var(--muted); }
+.bar nav a:hover, .tool:hover, .bar .active { background: var(--soft); color: var(--ink); }
 .bar .active { font-weight: 500; }
-.bar .theme { margin-left: auto; padding: 9px; color: var(--muted); }
-.theme svg, .more svg { transition: transform .3s ease; }
+.theme svg { transition: transform .3s ease; }
 .theme:hover svg { transform: rotate(30deg); }
-.moon, [data-theme=dark] .sun, .more svg:last-child { display: none; }
+.moon, [data-theme=dark] .sun, .menu-toggle { display: none; }
 [data-theme=dark] .moon { display: block; }
-.more { position: relative; }
-.more button { gap: 4px; }
-.more button[aria-expanded=true] svg { transform: rotate(180deg); }
-#more-links { position: absolute; top: calc(100% + 6px); right: 0; width: 124px; padding: 5px; box-shadow: 0 8px 24px #131a2c12; animation: enter .16s ease-out; }
-#more-links a { display: block; padding: 8px 12px; }
 .layout, .reader { display: grid; grid-template-columns: minmax(0, 1fr) 24.6%; gap: 0 5.2%; align-items: start; padding-block: 36px 60px; }
 .page, .reading-head, .body-column { min-width: 0; animation: enter .28s ease-out; }
 .solo { display: block; max-width: 824px; }
@@ -183,13 +180,12 @@ time { font: .98em/1.5 ui-monospace, Consolas, monospace; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 36px); }
-  .bar { height: 56px; gap: clamp(6px, 3vw, 16px); }
-  .bar nav { font-size: 14px; gap: 0; }
-  .bar nav a, .bar button { padding: 8px clamp(5px, 1.85vw, 10px); }
-  .bar .theme { padding: 9px 5px; }
+  .bar { height: 56px; gap: clamp(5px, 5vw - 13px, 16px); }
+  .bar nav { font-size: 14px; }
+  #nav-links, .tools { gap: 0; }
+  .bar nav a { padding: 9px clamp(4px, 5vw - 14px, 10px); }
+  .tool { width: 36px; height: 40px; }
   .brand { font-size: 17px; }
-  .more span, .more svg { display: none; }
-  .more svg:last-child { display: block; }
   .layout { padding-top: 22px; }
   .entry { display: flex; flex-direction: column; }
   .entry h2 { margin-block: 6px 12px; font-size: 20px; }
@@ -209,10 +205,27 @@ time { font: .98em/1.5 ui-monospace, Consolas, monospace; }
 }
 @media (max-width: 370px) {
   .wrap { width: calc(100% - 24px); }
-  .bar { gap: 4px; }
-  .bar nav a, .bar button { padding-inline: 4px; }
-  .bar nav { font-size: 13px; }
   .brand { font-size: 16px; }
+}
+@media (width < 360px) {
+  .bar nav { margin-left: auto; }
+  .tools { margin-left: 0; }
+  .menu-toggle { display: grid; }
+  #nav-links { display: none; }
+  #nav-links.open {
+    display: grid;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    width: 136px;
+    padding: 5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    box-shadow: 0 8px 24px #131a2c12;
+    animation: enter .16s ease-out;
+  }
+  .bar nav a { padding: 10px 14px; }
 }
 .switching *, .switching *::before, .switching *::after { transition: none !important; }
 .switching::view-transition-old(root), .switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
