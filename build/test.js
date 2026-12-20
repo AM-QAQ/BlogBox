@@ -48,6 +48,15 @@ test('About includes the two contact links and replaces the legacy contact page'
   assert.deepEqual([...contact.matchAll(/href="([^"]+)"/g)].map(([, url]) => url), [githubHref, emailHref])
 })
 
+test('footer links to the archive, source repository and feed', () => {
+  const footer = home.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)[1]
+  const nav = footer.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1]
+  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, url]) => url), [
+    '/archives/', githubHref + '/BlogBox', '/atom.xml',
+  ])
+  assert.match(nav, /文章归档.*站点源码.*RSS 订阅/s)
+})
+
 test('articles are discoverable by date, tag, cover and feed', () => {
   const archives = read('dist/archives/index.html')
   const tagPage = read('dist/tags/index.html')

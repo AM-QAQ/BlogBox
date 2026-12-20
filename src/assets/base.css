@@ -74,9 +74,10 @@ main { flex: 1; }
 .page, .reading-head, .body-column { min-width: 0; animation: enter .28s ease-out; }
 .solo { display: block; max-width: 824px; }
 .solo h1 { text-align: center; }
-footer { padding-block: 24px; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); justify-content: space-between; color: var(--muted); font-size: 14px; }
-footer nav { gap: 18px; }
-.to-top { position: fixed; bottom: 24px; right: 24px; padding: 10px; animation: enter .2s ease-out; }
+footer { padding-block: 16px; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); justify-content: space-between; color: var(--muted); font-size: 14px; }
+footer nav { gap: 24px; }
+footer nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; white-space: nowrap; }
+.to-top { display: block; position: sticky; bottom: 24px; margin: -48px 24px 8px auto; padding: 10px; animation: enter .2s ease-out; }
 @keyframes enter { from { opacity: 0; transform: translateY(7px); } }
 .pill { justify-content: center; gap: 6px; padding: 8px 16px; background: var(--button); color: white; border-radius: 7px; font-size: 14px; font-weight: 500; white-space: nowrap; line-height: 1.5; }
 .pill:hover { background: #2155cb; }
@@ -203,8 +204,9 @@ time { font: .98em/1.5 ui-monospace, Consolas, monospace; }
   .person { display: block; }
   .stats { padding-top: 14px; margin: 14px 0; border-top: 1px solid var(--line); }
   .pill.secondary { margin-top: 10px; }
-  .to-top { right: 10px; bottom: 14px; }
+  .to-top { margin-right: 10px; bottom: 14px; }
   footer { justify-content: center; flex-direction: column-reverse; }
+  footer nav { gap: clamp(12px, 5vw, 24px); flex-wrap: wrap; justify-content: center; }
 }
 @media (max-width: 370px) {
   .wrap { width: calc(100% - 24px); }

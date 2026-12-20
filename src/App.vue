@@ -1,8 +1,10 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { Sun, Moon, Search, Menu, X, ArrowUp } from 'lucide-vue-next'
+import { Sun, Moon, Search, Menu, X, ArrowUp, Archive, Rss } from 'lucide-vue-next'
 import { useTheme } from './utils/theme.js'
+import { githubHref } from './data/contact.js'
+import GitHubIcon from './components/icons/contact/GitHubIcon.vue'
 import Profile from './components/Profile.vue'
 
 const route = useRoute()
@@ -10,8 +12,7 @@ const theme = useTheme()
 const menuOpen = ref(false)
 const menuButton = ref(null)
 const scrolled = ref(false)
-const pages = [['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于']]
-const links = [['/', '首页'], ...pages]
+const links = [['/', '首页'], ['/project/', '项目'], ['/experience/', '经验'], ['/about/', '关于']]
 const showProfile = computed(() => route.meta.section !== '/about/')
 
 watch(() => route.fullPath, () => { menuOpen.value = false })
@@ -62,13 +63,16 @@ onUnmounted(() => window.removeEventListener('scroll', scroll))
       </div>
       <Profile v-if="showProfile"/>
     </div>
+    <button v-if="scrolled" class="to-top panel" aria-label="返回顶部" @click="backToTop"><ArrowUp :size="18"/></button>
   </main>
   <footer class="wrap">
     <span>© 2026 AM · <RouterLink to="/">BlogBox</RouterLink></span>
     <nav aria-label="站点链接">
-      <RouterLink v-for="[path, label] in pages" :key="path" :to="path">{{ label }}</RouterLink>
-      <a href="/atom.xml">Atom</a>
+      <RouterLink to="/archives/"><Archive :size="15"/>文章归档</RouterLink>
+      <a :href="githubHref + '/BlogBox'" target="_blank" rel="noopener noreferrer">
+        <GitHubIcon color="currentColor" :size="17" aria-hidden="true"/>站点源码
+      </a>
+      <a href="/atom.xml" title="订阅 Atom 源"><Rss :size="15"/>RSS 订阅</a>
     </nav>
   </footer>
-  <button v-if="scrolled" class="to-top panel" aria-label="返回顶部" @click="backToTop"><ArrowUp :size="18"/></button>
 </template>
