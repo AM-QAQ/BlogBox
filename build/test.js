@@ -12,6 +12,8 @@ test('main static entries and aliases render content', () => {
     const html = read('dist/' + path + 'index.html')
     assert.equal(html.match(/<h1[ >]/g)?.length, 1)
     assert.match(html, /<title>.*BlogBox<\/title>/)
+    assert.match(html, /<style>[\s\S]+?<\/style>/)
+    assert.doesNotMatch(html, /<link rel="stylesheet"/)
     assert.doesNotMatch(html, /empty-slot|data-cursor-ignore/)
     assert.doesNotMatch(html, /id="comments"|giscus-widget/)
   }

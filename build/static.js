@@ -7,7 +7,12 @@ const temp = 'node_modules/.cache/blogbox-ssr'
 await build({ build: { ssr: 'src/render.js', outDir: temp, emptyOutDir: true,
   copyPublicDir: false, rollupOptions: { output: { entryFileNames: 'render.mjs', chunkFileNames: '[name]-[hash].mjs' } } } })
 const { pages, render, posts } = await import(pathToFileURL(resolve(temp, 'render.mjs')))
-const template = await readFile('dist/index.html', 'utf8')
+// Include the small shared stylesheet in the initial HTML to avoid a render-blocking round trip.
+const shell = await readFile('dist/index.html', 'utf8')
+const stylesheet = shell.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/)
+if (!stylesheet) throw new Error('Missing entry stylesheet in the Vite build')
+const css = await readFile('dist' + stylesheet[1], 'utf8')
+const template = shell.replace(stylesheet[0], () => '<style>' + css + '</style>')
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 for (const url of pages) {
   const { body, title, description } = await render(url)
