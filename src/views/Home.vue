@@ -43,7 +43,7 @@ onMounted(() => {
       <button v-if="tag && route.path !== '/tags/'" @click="filter({tag: undefined})">{{ tag }} <X :size="14"/></button>
       <span aria-live="polite">{{ results.length }} 篇文章</span>
     </div>
-    <article v-for="(post, i) in results" :key="post.slug" class="entry" :style="{ '--order': Math.min(i, 5) }">
+    <article v-for="post in results" :key="post.slug" class="entry">
       <div class="meta">
         <RouterLink :to="{ path: '/', query: { category: post.category } }">{{ post.category }}</RouterLink>
         <time :datetime="post.date">{{ post.date }}</time>

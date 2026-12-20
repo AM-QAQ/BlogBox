@@ -1,6 +1,11 @@
 import { createRouter, createMemoryHistory, createWebHistory } from 'vue-router'
 import posts from 'virtual:blogbox/index'
 import Home from '../views/Home.vue'
+import Archives from '../views/Archives.vue'
+import Project from '../views/Project.vue'
+import Experience from '../views/Experience.vue'
+import About from '../views/About.vue'
+import Article from '../views/Article.vue'
 
 const page = (path, title, component, section = path) => ({
   path, component, meta: { section, title: title ? title + ' · BlogBox' : 'BlogBox',
@@ -8,17 +13,17 @@ const page = (path, title, component, section = path) => ({
 })
 export const routes = [
   page('/', '', Home),
-  page('/archives/', '归档', () => import('../views/Archives.vue'), '/'),
+  page('/archives/', '归档', Archives, '/'),
   page('/tags/', '标签', Home, '/'),
   page('/search/', '搜索', Home),
   { path: '/blog/', redirect: '/' },
   { path: '/projects/', redirect: '/project/' },
-  page('/project/', '项目', () => import('../views/Project.vue')),
-  page('/experience/', '经验', () => import('../views/Experience.vue')),
-  page('/about/', '关于', () => import('../views/About.vue')),
+  page('/project/', '项目', Project),
+  page('/experience/', '经验', Experience),
+  page('/about/', '关于', About),
   { path: '/contact/', redirect: { path: '/about/', hash: '#contact' } },
   ...posts.map(post => ({
-    path: post.path, component: () => import('../views/Article.vue'),
+    path: post.path, component: Article,
     meta: { section: '/', post, title: post.title + ' · BlogBox', description: post.summary }
   })),
   { path: '/:pathMatch(.*)*', redirect: '/' },

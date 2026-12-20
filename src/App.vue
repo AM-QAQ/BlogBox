@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { Sun, Moon, Search, Menu, X, ArrowUp, Archive, Rss } from 'lucide-vue-next'
 import { useTheme } from './utils/theme.js'
 import { githubHref } from './data/contact.js'
@@ -8,6 +8,7 @@ import GitHubIcon from './components/icons/contact/GitHubIcon.vue'
 import Profile from './components/Profile.vue'
 
 const route = useRoute()
+const router = useRouter()
 const theme = useTheme()
 const menuOpen = ref(false)
 const menuButton = ref(null)
@@ -19,6 +20,13 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 function closeMenu() {
   menuOpen.value = false
   menuButton.value.focus()
+}
+function prepareArticle(event) {
+  const link = event.target.closest('a[href^="/blog/"]')
+  if (!link || link.contains(event.relatedTarget) || navigator.connection?.saveData) return
+  const post = router.resolve(link.pathname).meta.post
+  // The navigation guard still handles direct visits and clicks without a hover.
+  post?.load().catch(() => {})
 }
 function scroll() { scrolled.value = window.scrollY > 500 }
 function backToTop() { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }) }
@@ -54,7 +62,7 @@ onUnmounted(() => window.removeEventListener('scroll', scroll))
       </div>
     </div>
   </header>
-  <main @click="menuOpen = false">
+  <main @click="menuOpen = false" @pointerover="prepareArticle" @focusin="prepareArticle">
     <RouterView v-if="route.meta.post" :key="route.path"/>
     <div v-else class="wrap layout" :class="{ solo: !showProfile }">
       <div class="page" :key="route.path">

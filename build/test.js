@@ -36,6 +36,14 @@ test('primary navigation lists four pages and separates search from article navi
   }
 })
 
+test('profile statistics are read-only and the sidebar keeps its navigation links', () => {
+  const card = home.match(/<div class="stats">([\s\S]+?)<\/div>/)[1]
+  assert.equal(card.match(/<span>/g)?.length, 4)
+  assert.doesNotMatch(card, /<a\b|<button\b|tabindex|role="link"/)
+  const index = home.match(/<div class="profile-index">([\s\S]+?)<\/div>/)[1]
+  assert.match(index, /class="recent".*href="\/blog\/.*class="categories".*href="\/\?category=/s)
+})
+
 test('About includes the two contact links and replaces the legacy contact page', () => {
   for (const path of ['', 'project/', 'experience/', 'about/', 'contact/']) {
     const html = read('dist/' + path + 'index.html')
