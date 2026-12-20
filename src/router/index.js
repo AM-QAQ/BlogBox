@@ -30,6 +30,9 @@ export function createBlogRouter() {
     routes,
     scrollBehavior(to, from, saved) {
       if (saved) return saved
+      if (to.meta.post && (to.query.giscus || ['#comments', '#giscus'].includes(to.hash))) {
+        return { el: '#comments', top: 88 }
+      }
       if (to.hash === '#contact' && to.path === '/about/') return { el: to.hash, top: 88 }
       if (to.hash === '#categories' && to.path === '/archives/') return { el: to.hash, top: 88 }
       if (/^#section-\d+$/.test(to.hash)) return { el: to.hash, top: 94 }

@@ -1,0 +1,5 @@
+{
+  "origins": ["https://blog.amt.loc.cc", "https://blogbox-67dp66.heyweb.page"],
+  "originsRegex": ["^http://(localhost|127\\.0\\.0\\.1):[0-9]+$"],
+  "defaultCommentOrder": "newest"
+}

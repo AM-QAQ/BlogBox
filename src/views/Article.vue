@@ -1,7 +1,8 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowLeft, Clock3, ListTree, ChevronDown } from 'lucide-vue-next'
+import { ArrowLeft, Clock3, ListTree, ChevronDown, MessageSquare } from 'lucide-vue-next'
+import ArticleComments from '../components/ArticleComments.vue'
 import posts from 'virtual:blogbox/index'
 
 const router = useRouter()
@@ -62,6 +63,7 @@ onUnmounted(() => {
         <RouterLink :to="{path: '/', query: {category: post.category}}">{{ post.category }}</RouterLink>
         <time :datetime="post.date">{{ post.date }}</time>
         <span><Clock3 :size="14"/>&nbsp; {{ post.minutes }} 分钟</span>
+        <RouterLink :to="{hash: '#comments'}" class="comment-link"><MessageSquare :size="14"/>&nbsp;评论</RouterLink>
       </div>
     </div>
     <aside v-if="article.toc.length" class="toc">
@@ -81,6 +83,7 @@ onUnmounted(() => {
         <RouterLink v-if="posts[index - 1]" :to="posts[index - 1].path"><small>← 上一篇</small>{{ posts[index - 1].title }}</RouterLink>
         <RouterLink v-if="posts[index + 1]" class="next" :to="posts[index + 1].path"><small>下一篇 →</small>{{ posts[index + 1].title }}</RouterLink>
       </nav>
+      <ArticleComments :path="post.path"/>
     </div>
   </div>
 </template>

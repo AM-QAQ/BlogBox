@@ -14,6 +14,7 @@
 .toc button[aria-expanded=true] svg { transform: rotate(180deg); }
 .toc nav.expanded { animation: enter .2s ease-out; }
 .body-column { min-width: 0; grid-column: 1; }
+.comment-link { display: inline-flex; align-items: center; white-space: nowrap; }
 .prose { font-size: 17px; color: var(--body); line-height: 1.85; overflow-wrap: anywhere; }
 .prose :is(h2,h3) { color: var(--ink); margin: 1.6em 0 .65em; line-height: 1.5; scroll-margin-top: 94px; }
 .prose h2 { font-size: 1.45em; }
@@ -40,11 +41,12 @@
 .hljs-comment { color: var(--muted); font-style: italic; }
 .hljs-title, .hljs-name, .hljs-type { color: var(--symbol); }
 .adjacent { display: flex; justify-content: space-between; gap: 24px; padding-block: 30px; margin-top: 44px; border-top: 1px solid var(--line); }
-.adjacent a { max-width: 48%; font-weight: 600; line-height: 1.65; }
+.adjacent a { max-width: 48%; font-weight: 600; line-height: 1.65; text-wrap: balance; }
 .adjacent .next { margin-left: auto; text-align: right; }
 .adjacent small { display: block; color: var(--muted); font-weight: 400; margin-bottom: 6px; }
 @media(max-width: 940px) {
   .reader { display: block; padding-block: 25px; }
+  .reader:has(#comments.nearby) + .to-top { position: static; }
   .toc { position: static; max-height: none; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .toc h2, .toc nav { display: none; }
   .toc button { display: flex; width: 100%; justify-content: space-between; }

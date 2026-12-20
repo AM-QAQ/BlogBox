@@ -27,6 +27,7 @@ On your first visit, BlogBox follows your system’s light or dark theme. Use th
 | Pinia · Web Storage | Pinia tracks the current theme. The browser saves your preference in `localStorage`. |
 | Vite · Vue server rendering · Node.js | The [build script](build/static.js) prerenders each page as HTML and generates the Atom feed. The homepage loads the post index and fetches article bodies on demand. |
 | markdown-it · highlight.js | The [content plugin](build/content.js) parses Markdown, builds a table of contents from second- and third-level headings, and highlights code at build time. |
+| Giscus · GitHub Discussions | Each post has its own [comment thread](src/components/ArticleComments.vue). It loads as you approach the end of the post and follows the site's light or dark theme. Sign in with GitHub to comment or reply. |
 | CSS Grid · SVG · Lucide | Grid adapts the layout to screen size. SVG powers the [interactive covers](src/components/PostCover.vue), and Lucide supplies interface icons. Theme changes use the View Transitions API and respect reduced-motion preferences. |
 
 ## Run locally

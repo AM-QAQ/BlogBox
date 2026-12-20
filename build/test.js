@@ -13,6 +13,7 @@ test('main static entries and aliases render content', () => {
     assert.equal(html.match(/<h1[ >]/g)?.length, 1)
     assert.match(html, /<title>.*BlogBox<\/title>/)
     assert.doesNotMatch(html, /empty-slot|data-cursor-ignore/)
+    assert.doesNotMatch(html, /id="comments"|giscus-widget/)
   }
   assert.equal(new Set(posts.map(p => p.id)).size, posts.length)
   assert.equal(home.match(/class="entry"/g)?.length, posts.length)
@@ -85,6 +86,11 @@ for (const post of posts) {
     assert.ok(post.summary?.length > 0)
     assert.match(page, /<meta name="description" content="[^"]+"/)
     assert.match(page, /<article class="prose">[\s\S]+<\/article>/)
+    assert.ok(page.includes('href="' + path + '#comments"'))
+    assert.equal(page.match(/id="comments"/g)?.length, 1)
+    assert.ok(page.indexOf('id="comments"') > page.indexOf('class="adjacent"'))
+    assert.ok(page.includes('data-thread="' + path + '"'))
+    assert.doesNotMatch(page, /<iframe|<giscus-widget/)
     for (const [, id] of page.matchAll(/href="[^"]*#(section-\d+)"/g)) {
       assert.ok(page.includes('id="' + id + '"'))
     }

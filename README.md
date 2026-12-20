@@ -27,6 +27,7 @@ BlogBox 是 AM 的[个人技术博客](https://blog.amt.loc.cc/)，分享前后�
 | Pinia · Web Storage | 管理主题状态，将深浅色偏好保存在 `localStorage` 中。 |
 | Vite · Vue 服务端渲染 · Node.js | [构建脚本](build/static.js) 将各页面预渲染为 HTML，并生成 Atom 订阅源。首页只加载文章索引，正文按需加载。 |
 | markdown-it · highlight.js | [内容插件](build/content.js) 在构建时解析 Markdown、提取二级和三级标题生成目录，并为代码块添加语法高亮。 |
+| Giscus · GitHub Discussions | 每篇文章都有独立的[评论区](src/components/ArticleComments.vue)，接近文末时加载，跟随站点切换深浅色。使用 GitHub 登录后即可评论或回复。 |
 | CSS Grid · SVG · Lucide | 实现响应式布局、[交互式文章封面](src/components/PostCover.vue)和界面图标。主题切换使用 View Transitions API，并尊重系统的减少动态效果设置。 |
 
 ## 本地运行
