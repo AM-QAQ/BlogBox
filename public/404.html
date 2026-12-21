@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · 页面未找到 · BlogBox</title>
+  <link rel="icon" href="/favicon.png">
+  <script>
+    try {
+      const theme = JSON.parse(localStorage.getItem('blogbox-user-store'))?.theme
+      if (theme === 'light' || theme === 'dark') document.documentElement.style.colorScheme = theme
+    } catch {}
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+      background: light-dark(#fbfaf9, #17181b); color: light-dark(#212226, #f3f3f4);
+      font: 1rem/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { margin: 2rem; max-width: 28rem; }
+    strong { color: light-dark(#285fd5, #8eb5ff); letter-spacing: .04em; }
+    h1 { margin: .6em 0 .3em; font-size: clamp(1.65rem, 5vw, 2.2rem); }
+    p { margin: 0; color: light-dark(#505259, #c0c2c9); }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 2rem; }
+    a { color: inherit; padding: .6rem 0; text-underline-offset: .25em; }
+    a:first-child { background: #285fd5; color: white; padding-inline: 1.25rem; border-radius: .5rem; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <strong>BlogBox · 404</strong>
+    <h1>找不到这个页面</h1>
+    <p>链接可能已失效。试试用标题或关键词搜索文章。</p>
+    <nav aria-label="继续浏览">
+      <a href="/">返回首页</a>
+      <a href="/search/">搜索文章</a>
+    </nav>
+  </main>
+</body>
+</html>

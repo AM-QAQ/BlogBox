@@ -22,6 +22,14 @@ test('both blog domains use the same site, independent TLS keys and shared artic
   }
 })
 
+test('missing URLs have a standalone 404 page without the SPA redirect', () => {
+  const html = read('dist/404.html')
+  assert.match(html, /<title>404 .*BlogBox<\/title>/)
+  assert.match(html, /href="\/"/)
+  assert.match(html, /href="\/search\/"/)
+  assert.doesNotMatch(html, /id="app"|<script[^>]*\bsrc=|http-equiv="refresh"/i)
+})
+
 test('main static entries and aliases render content', () => {
   for (const path of ['', 'about/', 'search/', 'archives/', 'tags/', 'blog/', 'contact/', 'project/', 'projects/', 'experience/']) {
     const html = read('dist/' + path + 'index.html')
