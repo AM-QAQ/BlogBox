@@ -5,6 +5,7 @@ import { Search, X } from 'lucide-vue-next'
 import posts from 'virtual:blogbox/index'
 import { categories, tags, wordCount } from '../data/catalog.js'
 import PostCover from '../components/PostCover.vue'
+import PostTitle from '../components/PostTitle.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -49,7 +50,7 @@ onMounted(() => {
         <time :datetime="post.date">{{ post.date }}</time>
         <span>约 {{ wordCount(post.words).join(' ') }}</span>
       </div>
-      <h2><RouterLink :to="post.path">{{ post.title }}</RouterLink></h2>
+      <h2><RouterLink :to="post.path"><PostTitle :title="post.title"/></RouterLink></h2>
       <RouterLink v-if="post.cover" class="cover" :to="post.path" :aria-label="post.title" tabindex="-1">
         <PostCover :cover="post.cover"/>
       </RouterLink>

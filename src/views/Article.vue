@@ -3,6 +3,8 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, Clock3, ListTree, ChevronDown, MessageSquare } from 'lucide-vue-next'
 import ArticleComments from '../components/ArticleComments.vue'
+import PostDemo from '../components/PostDemo.vue'
+import PostTitle from '../components/PostTitle.vue'
 import posts from 'virtual:blogbox/index'
 
 const router = useRouter()
@@ -58,7 +60,7 @@ onUnmounted(() => {
   <div class="wrap reader">
     <div class="reading-head">
       <button class="back" @click="goBack"><ArrowLeft :size="16"/> 返回文章列表</button>
-      <h1>{{ post.title }}</h1>
+      <h1><PostTitle :title="post.title"/></h1>
       <div class="meta">
         <RouterLink :to="{path: '/', query: {category: post.category}}">{{ post.category }}</RouterLink>
         <time :datetime="post.date">{{ post.date }}</time>
@@ -75,7 +77,13 @@ onUnmounted(() => {
       </nav>
     </aside>
     <div class="body-column">
-      <article ref="prose" class="prose" @click="copy" v-html="article.html"></article>
+      <article ref="prose" class="prose" @click="copy">
+        <div v-html="article.html"></div>
+        <template v-if="article.afterDemo">
+          <PostDemo :cover="post.cover"/>
+          <div v-html="article.afterDemo"></div>
+        </template>
+      </article>
       <div class="tags">
         <RouterLink v-for="tag in post.tags" :key="tag" :to="{path: '/tags/', query: {tag}}"># {{ tag }}</RouterLink>
       </div>

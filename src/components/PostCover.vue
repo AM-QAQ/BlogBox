@@ -1,9 +1,16 @@
 <script setup>
+import CadenceArt from './covers/CadenceArt.vue'
+import DubbingArt from './covers/DubbingArt.vue'
+import MountArt from './covers/MountArt.vue'
+
 defineProps({ cover: { type: String, required: true } })
 </script>
 
 <template>
-  <svg v-if="cover === 'cursor'" class="cursor-art" viewBox="0 0 480 270" aria-hidden="true">
+  <CadenceArt v-if="cover === 'cadence'"/>
+  <DubbingArt v-else-if="cover === 'dubbing'"/>
+  <MountArt v-else-if="cover === 'mount'"/>
+  <svg v-else-if="cover === 'cursor'" class="cursor-art" viewBox="0 0 480 270" aria-hidden="true">
     <path d="M0 91H480M0 177H480M130 0V270M345 0V270" stroke="#486dba" stroke-opacity=".12"/>
     <path d="M128 95C258 -10 201 249 340 156" fill="none" stroke="#6591ed" stroke-dasharray="6 6" stroke-width="2.5"/>
     <g transform="translate(130 91) rotate(-12)">
@@ -69,6 +76,11 @@ defineProps({ cover: { type: String, required: true } })
 .thumb, .wheel { transition: transform .5s ease; }
 .sse-art { background: radial-gradient(#41496266 .8px, transparent 1.2px) center/14px 14px, #12151e; }
 .hover-art { background: #fff4e9; }
+.diagram { display: block; width: 100%; height: auto; font: 600 17px/1 Consolas, monospace; }
+.diagram .art-in, .diagram .art-out { transition: opacity .24s; }
+.diagram .art-in { opacity: var(--after, 0); }
+.diagram .art-out { opacity: calc(1 - var(--after, 0)); }
+.entry:has(h2 a:is(:hover,:focus-visible), .cover:hover), .post-demo.is-after { --after: 1; }
 .entry:has(h2 a:is(:hover,:focus-visible), .cover:hover) {
   .pointer { transform: translate(-30px, -17px); }
   .thumb { transform: translateY(58px); }

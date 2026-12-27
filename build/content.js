@@ -19,14 +19,24 @@ function renderPost(source) {
   const toc = []
   // The article template already owns the page title.
   const tokens = md.parse(source.replace(/^# [^\n]+\n/, ''), {})
+  let split = -1
   tokens.forEach((t, i) => {
+    // Only a standalone marker can place the Vue illustration. Keep code fences intact.
+    if (t.type === 'inline' && t.content === '<!-- demo -->' &&
+        tokens[i - 1]?.type === 'paragraph_open' && tokens[i - 1].level === 0) {
+      if (split !== -1) throw Error('Only one interactive illustration is supported per article')
+      split = i - 1
+    }
     if (t.type !== 'heading_open' || !['h2', 'h3'].includes(t.tag)) return
     const id = 'section-' + (toc.length + 1)
     const title = tokens[i + 1].children.map(c => c.content).join('')
     t.attrSet('id', id)
     toc.push({ id, title, level: t.tag })
   })
-  return { toc, html: md.renderer.render(tokens, md.options, {}) }
+  const render = part => md.renderer.render(part, md.options, {})
+  if (split === -1) return { toc, html: render(tokens) }
+  // Omit the marker's paragraph_open / inline / paragraph_close tokens.
+  return { toc, html: render(tokens.slice(0, split)), afterDemo: render(tokens.slice(split + 3)) }
 }
 
 // Only the index is bundled on the home page. Each body becomes its own lazy chunk.

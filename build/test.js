@@ -119,6 +119,19 @@ for (const post of posts) {
     assert.ok(post.summary?.length > 0)
     assert.match(page, /<meta name="description" content="[^"]+"/)
     assert.match(page, /<article class="prose">[\s\S]+<\/article>/)
+    const source = read('public' + post.contentUrl)
+    const demo = source.includes('<!-- demo -->')
+    assert.equal(page.match(/<figure class="post-demo"/g)?.length ?? 0, demo ? 1 : 0)
+    assert.doesNotMatch(page, /&lt;!-- demo --&gt;/)
+    if (demo) {
+      const art = 'class="diagram ' + post.cover + '-art"'
+      const figure = page.match(/<figure class="post-demo"[\s\S]*?<\/figure>/)[0]
+      assert.ok(home.includes(art) && figure.includes(art))
+      assert.match(figure, /aria-pressed="true".*aria-pressed="false".*aria-live="polite"/s)
+      const ids = [...page.matchAll(/<h[23] id="(section-\d+)"/g)].map(([, id]) => id)
+      assert.equal(ids.length, source.match(/^###? /gm).length)
+      assert.deepEqual(ids, ids.map((_, i) => 'section-' + (i + 1)))
+    }
     assert.ok(page.includes('href="' + path + '#comments"'))
     assert.equal(page.match(/id="comments"/g)?.length, 1)
     assert.ok(page.indexOf('id="comments"') > page.indexOf('class="adjacent"'))

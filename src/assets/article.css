@@ -54,3 +54,6 @@
   .prose { font-size: 16px; }
   .adjacent { font-size: 14px; }
 }
+@media(max-width: 390px) {
+  .reading-head h1:has(.title-clause) { font-size: clamp(22px, 6.6vw, 25px); }
+}
