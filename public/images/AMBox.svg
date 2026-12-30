@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="AMBox">
+<title>AMBox</title>
+<g transform="translate(0 0) scale(1) translate(0 -1)" fill-rule="evenodd">
+  <path fill="#00CDB9" d="M28 67.74 74 41.18 174 98.91 128 125.47Z M82 36.56 128 10 228 67.74 182 94.3Z"/>
+  <path fill="#164BFA" d="M24 74.66 124 132.4V247.87L93 229.97V202.97L55 181.03V208.03L24 190.13Z M74 126.5 54 157.6 94 180.7Z"/>
+  <path fill="#36179B" d="M136 132.4 165 115.65 186 141 207 91.4 236 74.66V190.13L206 207.45V149.45L186 197 166 172.55V230.55L136 247.87Z"/>
+</g>
+</svg>

@@ -30,6 +30,22 @@ test('missing URLs have a standalone 404 page without the SPA redirect', () => {
   assert.doesNotMatch(html, /id="app"|<script[^>]*\bsrc=|http-equiv="refresh"/i)
 })
 
+test('the header and standalone 404 share the AMBox marks and tab icons', () => {
+  const missing = read('dist/404.html')
+  for (const path of ['/images/AMBox.svg', '/images/AMBox-on-dark.svg', '/favicon.ico', '/favicon.png']) {
+    assert.ok(home.includes(path) && missing.includes(path), path)
+    assert.deepEqual(readFileSync('dist' + path), readFileSync('public' + path))
+  }
+  for (const page of [home, missing]) {
+    assert.match(page, /<link rel="icon"[^>]+href="\/images\/AMBox\.svg"/)
+    assert.match(page, /<link rel="icon"[^>]+href="\/favicon\.ico"/)
+  }
+  const brand = home.match(/<header\b[^>]*>.*?<a [^>]*href="\/"[^>]*>(.*?)<\/a>/s)[1]
+  assert.equal(brand.replace(/<img\b[^>]*>/g, '').trim(), 'BlogBox')
+  assert.equal(brand.match(/<img\b[^>]*\balt(?:=""|>)/g)?.length, 2)
+  assert.match(read('dist/project/index.html'), /class="chat-cover">\s*<img [^>]*src="\/images\/AMBox-on-dark\.svg"[^>]*>\s*ChatBox/)
+})
+
 test('main static entries and aliases render content', () => {
   for (const path of ['', 'about/', 'search/', 'archives/', 'tags/', 'blog/', 'contact/', 'project/', 'projects/', 'experience/']) {
     const html = read('dist/' + path + 'index.html')

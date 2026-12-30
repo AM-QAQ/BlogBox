@@ -41,7 +41,11 @@ onUnmounted(() => window.removeEventListener('scroll', scroll))
 <template>
   <header class="mast">
     <div class="wrap bar">
-      <RouterLink class="brand" to="/">BlogBox</RouterLink>
+      <RouterLink class="brand" to="/">
+        <img class="brand-light" src="/images/AMBox.svg" width="30" height="30" alt="">
+        <img class="brand-dark" src="/images/AMBox-on-dark.svg" width="30" height="30" alt="">
+        BlogBox
+      </RouterLink>
       <nav aria-label="主导航" @keydown.esc="menuOpen && closeMenu()"
         @focusout="!$event.currentTarget.contains($event.relatedTarget) && (menuOpen = false)">
         <button ref="menuButton" class="tool menu-toggle" aria-label="导航菜单"
