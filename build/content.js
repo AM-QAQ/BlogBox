@@ -42,9 +42,13 @@ function renderPost(source) {
 // Only the index is bundled on the home page. Each body becomes its own lazy chunk.
 export function contentPlugin() {
   const prefix = 'virtual:blogbox/'
+  let root
   let articles
   return {
     name: 'blogbox-markdown',
+    configResolved(config) {
+      root = config.root
+    },
     resolveId(id) {
       if (id.startsWith(prefix)) return '\0' + id
     },
@@ -53,8 +57,10 @@ export function contentPlugin() {
       const key = id.slice(prefix.length + 1)
       if (key !== 'index') return 'export default ' + JSON.stringify(articles.get(key))
       const read = path => {
-        this.addWatchFile(path)
-        return readFileSync(path, 'utf8')
+        // Vite treats watched paths as imports from the virtual module in dev.
+        const file = root + '/' + path
+        this.addWatchFile(file)
+        return readFileSync(file, 'utf8')
       }
       articles = new Map()
       const posts = JSON.parse(read('src/data/posts.json')).sort((a,b) => b.date.localeCompare(a.date))
